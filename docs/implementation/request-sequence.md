@@ -14,8 +14,8 @@ sequenceDiagram
     participant RD as redact_mapping
     participant ST as InMemoryRequestStore
 
-    C->>MW: HTTP request (e.g. Authorization: Bearer ...)
-    MW->>MW: new_request_id(); set request.state; start timer
+    C->>MW: HTTP request (e.g. Authorization Bearer ...)
+    MW->>MW: new_request_id(), set request.state, start timer
     MW->>RT: call_next(request)
 
     RT->>PR: authenticate(request)
@@ -29,7 +29,7 @@ sequenceDiagram
         RT-->>MW: 401 AuthResponse(error) + WWW-Authenticate
     end
 
-    MW->>MW: duration_ms; add X-Request-ID header
+    MW->>MW: compute duration_ms, add X-Request-ID header
     MW->>RD: redact headers + query params
     RD-->>MW: redacted copies
     MW->>ST: store.add(RequestEvent)  (redacted only)
