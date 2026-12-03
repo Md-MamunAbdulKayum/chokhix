@@ -1,3 +1,5 @@
+# Continuous integration: lint, format-check, and test the backend (and the web
+# app once it is scaffolded) on pushes to main and on pull requests.
 name: CI
 
 on:

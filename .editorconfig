@@ -1,3 +1,4 @@
+# Editor defaults (charset, line endings, indentation) shared across editors.
 root = true
 
 [*]

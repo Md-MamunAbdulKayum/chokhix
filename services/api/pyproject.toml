@@ -1,3 +1,4 @@
+# Build, dependency, and tooling configuration for the Chokhix API package.
 [project]
 name = "chokhix-api"
 version = "0.1.0"
