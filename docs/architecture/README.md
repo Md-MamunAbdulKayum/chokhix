@@ -1,6 +1,7 @@
 # Architecture overview
 
-A short map of the system. Decisions are recorded as [ADRs](../decisions/).
+A short map of the system. Decisions are recorded as [ADRs](../decisions/), and
+diagrams of the flow live in [`docs/implementation/`](../implementation/).
 
 ## The idea in one paragraph
 
