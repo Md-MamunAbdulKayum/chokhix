@@ -10,4 +10,5 @@ Planned contents:
 - Network and security groups with least-privilege defaults
 - `*.tfvars.example` templates (never commit real `*.tfvars`)
 
-Not implemented yet. See the roadmap in [`PROJECT_PLAN.md`](../../../PROJECT_PLAN.md).
+Not implemented yet. Local (`uvicorn`) and Docker Compose are the currently
+supported targets.

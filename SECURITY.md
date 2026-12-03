@@ -31,5 +31,4 @@ We aim to acknowledge reports promptly and will coordinate a fix and disclosure.
 - CORS/CSRF hardening for cookie-based admin auth.
 
 Do not expose a Chokhix instance to untrusted networks until the admin surface
-is protected. See [`PROJECT_PLAN.md`](PROJECT_PLAN.md) section 11 for the full
-security model.
+is protected.

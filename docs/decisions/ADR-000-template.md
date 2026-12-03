@@ -9,8 +9,8 @@ What problem are we solving? What constraints and forces are at play?
 
 ## Options considered
 
-- Option A — summary, pros, cons.
-- Option B — summary, pros, cons.
+- Option A: summary, pros, cons.
+- Option B: summary, pros, cons.
 
 ## Decision
 

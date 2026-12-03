@@ -1,8 +1,6 @@
 # Architecture overview
 
-A short map of the system. The authoritative plan lives in
-[`PROJECT_PLAN.md`](../../PROJECT_PLAN.md); decisions are recorded as
-[ADRs](../decisions/).
+A short map of the system. Decisions are recorded as [ADRs](../decisions/).
 
 ## The idea in one paragraph
 
@@ -55,7 +53,7 @@ API client (curl / Python / Node / mobile)
 
 ## Guiding ADRs
 
-- [ADR-001](../decisions/ADR-001-monorepo.md) Monorepo in the BornikLens layout
+- [ADR-001](../decisions/ADR-001-monorepo.md) Monorepo layout
 - [ADR-002](../decisions/ADR-002-auth-provider-contract.md) Modular auth provider contract
 - [ADR-003](../decisions/ADR-003-redaction-safe-defaults.md) Redaction and safe defaults
 - [ADR-004](../decisions/ADR-004-storage-in-memory-then-sql.md) In-memory store first, then SQL

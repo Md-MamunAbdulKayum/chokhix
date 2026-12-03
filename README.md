@@ -7,9 +7,8 @@ server. Point your API client at Chokhix to test authentication behavior, see
 exactly what your client sent (with secrets redacted), and simulate success and
 failure responses, all without building a backend.
 
-> Status: **early development.** See [`BUILD-LOG.md`](BUILD-LOG.md) for current
-> progress and [`PROJECT_PLAN.md`](PROJECT_PLAN.md) for the full product and
-> technical plan.
+> Status: **early development.** See [`CHANGELOG.md`](CHANGELOG.md) for notable
+> changes and [`docs/`](docs/) for architecture and development guides.
 
 ---
 
@@ -90,9 +89,9 @@ Example client snippets (Python, Node, cURL) are in
 Local development is the first supported target. Container, Kubernetes, and AWS
 targets are staged under [`deploy/`](deploy/) and filled in over the roadmap:
 
-- `deploy/compose/` — Docker Compose (see the root `docker-compose.yml`).
-- `deploy/helm/` — Kubernetes Helm chart.
-- `deploy/terraform/aws/` — AWS infrastructure.
+- `deploy/compose/`: Docker Compose (see the root `docker-compose.yml`).
+- `deploy/helm/`: Kubernetes Helm chart.
+- `deploy/terraform/aws/`: AWS infrastructure.
 
 ## Contributing
 

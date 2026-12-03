@@ -11,7 +11,7 @@ early as possible, with the fewest moving parts.
 
 ## Options considered
 
-- Build SQLite + SQLAlchemy + Alembic before anything is runnable — correct
+- Build SQLite + SQLAlchemy + Alembic before anything is runnable: correct
   end state, but delays the first working local demo and adds setup friction.
 - Start with a bounded in-memory store behind a repository-shaped interface,
   then swap in a SQL-backed repository without changing the admin API.
@@ -34,4 +34,4 @@ changing the route contracts.
 ## Revisit when
 
 Persistence across restarts, larger history, or multi-process deployment is
-needed — which is exactly the trigger for the SQL milestone.
+needed, which is exactly the trigger for the SQL milestone.

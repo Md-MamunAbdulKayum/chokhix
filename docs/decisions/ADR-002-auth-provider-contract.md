@@ -12,9 +12,9 @@ require changes to the request logging or storage layers.
 
 ## Options considered
 
-- One large handler with branching per scheme — simple at first, but couples all
+- One large handler with branching per scheme: simple at first, but couples all
   schemes together and makes testing and extension harder.
-- A provider protocol with a registry — each scheme is an isolated unit that
+- A provider protocol with a registry: each scheme is an isolated unit that
   returns a normalized result; routes and recording stay untouched.
 
 ## Decision

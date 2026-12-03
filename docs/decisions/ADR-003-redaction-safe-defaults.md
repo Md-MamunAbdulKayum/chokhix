@@ -12,9 +12,9 @@ logging.
 
 ## Options considered
 
-- Redact at read time (when serving history) — risky: the raw value is already
-  stored and could leak through logs or a storage compromise.
-- Redact at write time, before the store and before logs — the stored and logged
+- Redact at read time (when serving history): risky, because the raw value is
+  already stored and could leak through logs or a storage compromise.
+- Redact at write time, before the store and before logs: the stored and logged
   data never contains secrets.
 
 ## Decision

@@ -6,7 +6,7 @@ is in-memory; the route contract is stable across the future SQLite/PostgreSQL
 backend.
 
 NOTE: these admin routes are not yet protected. Admin authentication and rate
-limiting are added in a later milestone (see PROJECT_PLAN.md, M4/M2 security).
+limiting are added in a later milestone.
 """
 
 from __future__ import annotations

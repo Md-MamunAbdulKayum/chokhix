@@ -1,7 +1,7 @@
 # Chokhix web dashboard
 
 React + TypeScript + Vite dashboard for Chokhix. Not scaffolded yet; it is added
-in a later milestone (see [`PROJECT_PLAN.md`](../../PROJECT_PLAN.md) M3).
+in a later milestone.
 
 Planned stack: React, TypeScript, Vite, Tailwind CSS, shadcn/ui, TanStack Query,
 TanStack Table, Recharts, React Router.
