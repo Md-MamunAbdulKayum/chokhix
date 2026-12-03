@@ -1,8 +1,10 @@
 # Deploying and testing Chokhix
 
 This guide shows how to run Chokhix on your **local machine**, a **server/VM**,
-or a **cloud/Kubernetes** environment, and how to verify it works. Chokhix is a
-single backend service (`services/api`); the dashboard is added later.
+or a **cloud/Kubernetes** environment, and how to verify it works. The steps
+below focus on the backend service (`services/api`). The optional React
+dashboard (`apps/web`) ships as a separate container; see Docker Compose and
+[`apps/web/README.md`](../../apps/web/README.md) to run it alongside the API.
 
 Pick the option that fits you:
 

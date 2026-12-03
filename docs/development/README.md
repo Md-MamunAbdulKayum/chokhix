@@ -1,14 +1,15 @@
 # Local development
 
 This guide takes a contributor from a fresh clone to a running server and green
-checks. Chokhix is in early development; some components are not scaffolded yet.
+checks. Chokhix has a FastAPI backend (`services/api`) and a React dashboard
+(`apps/web`).
 
 ## Prerequisites
 
 | Area | Needs |
 | ---- | ----- |
 | Backend (`services/api`) | Python 3.12+ |
-| Frontend (`apps/web`) | Node.js 20+ and npm (added later) |
+| Frontend (`apps/web`) | Node.js 20+ and npm |
 | Containers (optional) | Docker + Docker Compose |
 
 ## First steps
@@ -30,6 +31,18 @@ pip install -e ".[dev]"
 
 uvicorn app.main:app --reload    # http://127.0.0.1:8080  (docs at /docs)
 ```
+
+## Run the dashboard
+
+With the backend running, start the web app in a second terminal:
+
+```bash
+cd apps/web
+npm install
+npm run dev     # http://localhost:5173
+```
+
+It proxies API calls to the backend, so no CORS setup is needed in development.
 
 ## Run checks
 

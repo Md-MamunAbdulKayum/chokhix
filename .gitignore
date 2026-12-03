@@ -6,8 +6,8 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 
-# ---- Local planning notes (not part of the published repo) ----
-PROJECT_PLAN.md
+# ---- Internal notes (not part of the published repo) ----
+internal/
 
 # ---- Secrets / env ----
 .env

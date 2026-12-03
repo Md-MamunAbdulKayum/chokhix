@@ -16,10 +16,10 @@ from a built-in playground.
 
 ## Views
 
-- **Overview** — top-line auth metrics and a status-code chart.
-- **Requests** — filter, sort, and paginate recorded events; open one for detail.
-- **Playground** — send a request to any auth endpoint and inspect the response.
-- **Settings** — read-only view of the server's non-secret configuration.
+- **Overview**: top-line auth metrics and a status-code chart.
+- **Requests**: filter, sort, and paginate recorded events; open one for detail.
+- **Playground**: send a request to any auth endpoint and inspect the response.
+- **Settings**: read-only view of the server's non-secret configuration.
 
 ## Development
 

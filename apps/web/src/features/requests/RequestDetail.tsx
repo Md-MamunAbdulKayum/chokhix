@@ -88,7 +88,7 @@ export default function RequestDetail({
               </div>
             </div>
             <Field label="Duration" value={formatDuration(event.duration_ms)} />
-            <Field label="Source IP" value={event.source_ip ?? "—"} />
+            <Field label="Source IP" value={event.source_ip ?? "-"} />
             <Field
               label="Payload"
               value={`${formatBytes(event.request_bytes)} in · ${formatBytes(
@@ -140,7 +140,7 @@ export default function RequestDetail({
               User agent
             </h3>
             <p className="break-all font-mono text-xs text-slate-700">
-              {event.user_agent ?? "—"}
+              {event.user_agent ?? "-"}
             </p>
           </div>
 

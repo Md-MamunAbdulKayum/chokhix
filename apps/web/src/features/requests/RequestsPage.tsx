@@ -176,7 +176,7 @@ export default function RequestsPage() {
                     </Badge>
                   </td>
                   <td className="px-5 py-2 text-slate-600">
-                    {e.auth_type ?? "—"}
+                    {e.auth_type ?? "-"}
                     {e.auth_valid === false ? (
                       <span className="ml-1 text-red-500">✕</span>
                     ) : e.auth_valid === true ? (

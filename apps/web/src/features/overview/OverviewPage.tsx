@@ -160,7 +160,7 @@ export default function OverviewPage() {
                     </Badge>
                   </td>
                   <td className="px-5 py-2 text-slate-600">
-                    {e.auth_type ?? "—"}
+                    {e.auth_type ?? "-"}
                   </td>
                   <td className="px-5 py-2 tabular-nums text-slate-600">
                     {formatDuration(e.duration_ms)}
