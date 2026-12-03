@@ -1,0 +1,58 @@
+# Chokhix local development stack.
+#
+# The API runs with an in-memory request store in this milestone, so no database
+# is required to try it. PostgreSQL is provided behind a profile for when
+# persistence lands, and the web app is stubbed until it is scaffolded.
+#
+#     docker compose up -d --build api
+#     # with PostgreSQL (later milestones):
+#     docker compose --profile db up -d
+#
+# Configuration comes from a local .env file (copy from .env.example).
+# Never commit real secrets.
+
+name: chokhix
+
+services:
+  api:
+    build: ./services/api
+    environment:
+      CHOKHIX_HOST: "0.0.0.0"
+      CHOKHIX_PORT: "8080"
+      # CHOKHIX_DATABASE_URL: postgresql+psycopg://chokhix:chokhix@postgres:5432/chokhix
+    ports:
+      - "${CHOKHIX_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8080/health/ready').status==200 else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # ---- PostgreSQL (enabled in a later persistence milestone) ----
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["db"]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-chokhix}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-chokhix}
+      POSTGRES_DB: ${POSTGRES_DB:-chokhix}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-chokhix}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ---- Web dashboard (added when apps/web is scaffolded) ----
+  #
+  # web:
+  #   build: ./apps/web
+  #   depends_on: [api]
+  #   ports: ["5173:5173"]
+
+volumes:
+  postgres-data:
