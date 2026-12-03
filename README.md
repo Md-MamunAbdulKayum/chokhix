@@ -50,7 +50,7 @@ chokhix/
 Prerequisites: Python 3.12+.
 
 ```bash
-git clone <your-remote-url> chokhix
+git clone https://github.com/Md-MamunAbdulKayum/chokhix.git chokhix
 cd chokhix/services/api
 
 python -m venv .venv
