@@ -18,7 +18,9 @@ failure responses, all without building a backend.
   (none, Basic, Bearer, API key, custom header).
 - See what the client actually sent, with sensitive values redacted.
 - Inspect request history (method, path, headers, query, IP, status, duration).
-- Simulate success and failure responses (expanded over the roadmap).
+- Filter, sort, and paginate history; see aggregate auth stats.
+- Persist history to SQLite (default embedded) or PostgreSQL, or keep it in
+  memory for a zero-config run.
 - Run locally with Python today; Docker Compose and Kubernetes/AWS later.
 
 ## Architecture at a glance
@@ -83,6 +85,17 @@ Interactive API docs: <http://127.0.0.1:8080/docs>.
 
 Example client snippets (Python, Node, cURL) are in
 [`packages/clients/`](packages/clients/).
+
+By default history is in memory. To persist it across restarts, set a database
+URL before starting the server:
+
+```bash
+export CHOKHIX_DATABASE_URL=sqlite:///./chokhix.db   # PowerShell: $env:CHOKHIX_DATABASE_URL='sqlite:///./chokhix.db'
+```
+
+Migrations run automatically on startup. See
+[`services/api/README.md`](services/api/README.md) for PostgreSQL and manual
+migration commands.
 
 ## Deploying beyond local
 

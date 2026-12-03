@@ -12,20 +12,21 @@ from __future__ import annotations
 import time
 from datetime import UTC, datetime
 
+from starlette.concurrency import run_in_threadpool
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import Response
 
 from app.core.redaction import redact_mapping
 from app.core.security import new_request_id
-from app.recorder.store import InMemoryRequestStore
+from app.recorder.base import RequestStore
 from app.schemas.responses import RequestEvent
 
 
 class RequestRecorderMiddleware(BaseHTTPMiddleware):
     """Record redacted request metadata for every handled request."""
 
-    def __init__(self, app, store: InMemoryRequestStore) -> None:
+    def __init__(self, app, store: RequestStore) -> None:
         super().__init__(app)
         self._store = store
 
@@ -40,19 +41,21 @@ class RequestRecorderMiddleware(BaseHTTPMiddleware):
         response.headers["X-Request-ID"] = request_id
 
         try:
-            self._record(request, response, request_id, duration_ms)
+            event = self._build_event(request, response, request_id, duration_ms)
+            # DB writes run off the event loop; in-memory writes are trivial.
+            await run_in_threadpool(self._store.add, event)
         except Exception:  # noqa: BLE001, S110 - recording must never break a response
             pass
 
         return response
 
-    def _record(
+    def _build_event(
         self,
         request: Request,
         response: Response,
         request_id: str,
         duration_ms: float,
-    ) -> None:
+    ) -> RequestEvent:
         headers = {k: v for k, v in request.headers.items()}
         query_params = dict(request.query_params)
 
@@ -69,7 +72,7 @@ class RequestRecorderMiddleware(BaseHTTPMiddleware):
         auth_valid = getattr(request.state, "auth_valid", None)
         auth_error_code = getattr(request.state, "auth_error_code", None)
 
-        event = RequestEvent(
+        return RequestEvent(
             request_id=request_id,
             created_at=datetime.now(UTC),
             method=request.method,
@@ -87,4 +90,3 @@ class RequestRecorderMiddleware(BaseHTTPMiddleware):
             request_bytes=request_bytes,
             response_bytes=response_bytes,
         )
-        self._store.add(event)

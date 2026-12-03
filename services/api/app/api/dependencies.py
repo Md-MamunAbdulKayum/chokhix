@@ -10,14 +10,14 @@ from fastapi import Request
 
 from app.auth.base import AuthProvider
 from app.core.config import Settings
-from app.recorder.store import InMemoryRequestStore
+from app.recorder.base import RequestStore
 
 
 def get_settings(request: Request) -> Settings:
     return request.app.state.settings
 
 
-def get_store(request: Request) -> InMemoryRequestStore:
+def get_store(request: Request) -> RequestStore:
     return request.app.state.store
 
 

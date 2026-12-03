@@ -1,9 +1,8 @@
-"""In-memory request recorder.
+"""In-memory request store.
 
-A bounded, thread-safe ring buffer of redacted request events. This is a
-placeholder for the SQLite/PostgreSQL repository introduced in a later
-milestone; the public interface is intentionally repository-like so the
-storage backend can be swapped without touching callers.
+A bounded, thread-safe ring buffer of redacted request events. Used when no
+database is configured (zero-config local runs and tests). History is not
+durable across restarts; configure ``database_url`` for persistence.
 
 Only redacted data is ever stored here (see :mod:`app.core.redaction`).
 """
@@ -12,7 +11,9 @@ from __future__ import annotations
 
 import threading
 from collections import deque
+from operator import attrgetter
 
+from app.recorder.base import RequestFilter
 from app.schemas.responses import RequestEvent, RequestEventPage, StatsResponse
 
 
@@ -27,11 +28,31 @@ class InMemoryRequestStore:
         with self._lock:
             self._events.appendleft(event)
 
-    def list(self, *, limit: int = 50, offset: int = 0) -> RequestEventPage:
+    def _matches(self, event: RequestEvent, f: RequestFilter) -> bool:
+        if f.method and event.method != f.method:
+            return False
+        if f.path and f.path.lower() not in event.path.lower():
+            return False
+        if f.response_status is not None and event.response_status != f.response_status:
+            return False
+        if f.auth_type and event.auth_type != f.auth_type:
+            return False
+        if f.auth_valid is not None and event.auth_valid is not f.auth_valid:
+            return False
+        if f.since and event.created_at < f.since:
+            return False
+        if f.until and event.created_at >= f.until:
+            return False
+        return True
+
+    def list(self, filters: RequestFilter) -> RequestEventPage:
+        f = filters.normalized()
         with self._lock:
-            total = len(self._events)
-            window = list(self._events)[offset : offset + limit]
-        return RequestEventPage(items=window, total=total, limit=limit, offset=offset)
+            matched = [e for e in self._events if self._matches(e, f)]
+        matched.sort(key=attrgetter(f.sort), reverse=(f.order == "desc"))
+        total = len(matched)
+        window = matched[f.offset : f.offset + f.limit]
+        return RequestEventPage(items=window, total=total, limit=f.limit, offset=f.offset)
 
     def get(self, request_id: str) -> RequestEvent | None:
         with self._lock:

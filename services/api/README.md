@@ -47,22 +47,54 @@ These exist only to let you try the endpoints immediately. Override them with
 | GET/POST | `/api/v1/auth/apikey` | API key |
 | GET/POST | `/api/v1/auth/custom-header` | Custom header |
 | ANY | `/api/v1/inspect` | Safe request inspection |
-| GET | `/admin/api/v1/requests` | List recorded requests |
+| GET | `/admin/api/v1/requests` | List recorded requests (filters, sort, paginate) |
 | GET | `/admin/api/v1/requests/{id}` | Request detail |
 | DELETE | `/admin/api/v1/requests` | Clear history |
 | GET | `/admin/api/v1/stats` | Aggregate metrics |
+| GET | `/admin/api/v1/settings` | Non-secret runtime settings |
+
+### Request history filters
+
+`GET /admin/api/v1/requests` accepts: `method`, `path` (substring),
+`response_status`, `auth_type`, `auth_valid`, `since`, `until` (ISO 8601),
+`sort` (`created_at`, `duration_ms`, `response_status`, `method`, `path`),
+`order` (`asc`/`desc`), `limit` (1-500), and `offset`.
+
+## Storage
+
+By default, request history is kept **in memory** (zero-config, not durable).
+To persist it, set a database URL:
+
+```bash
+# SQLite (embedded, no server needed)
+export CHOKHIX_DATABASE_URL=sqlite:///./chokhix.db   # PowerShell: $env:CHOKHIX_DATABASE_URL='sqlite:///./chokhix.db'
+uvicorn app.main:app --reload
+```
+
+The app applies Alembic migrations on startup. To run them manually (or for
+PostgreSQL):
+
+```bash
+CHOKHIX_DATABASE_URL=sqlite:///./chokhix.db alembic upgrade head
+```
+
+PostgreSQL is supported via the optional extra:
+
+```bash
+pip install -e ".[dev,postgres]"
+export CHOKHIX_DATABASE_URL=postgresql+psycopg://chokhix:chokhix@localhost:5432/chokhix
+```
 
 ## Tests
 
 ```bash
-pytest -q
+pytest -q        # includes a SQLite-backed suite that runs real migrations
 ruff check .
 ```
 
 ## Notes
 
-- Request history is kept **in memory** in this milestone. SQLite/PostgreSQL
-  persistence (with Alembic migrations) is added later.
 - Admin routes are **not yet protected**; admin auth and rate limiting come in a
   later milestone.
-- Secrets are redacted before anything is recorded or logged.
+- Secrets are redacted before anything is recorded or logged, including in the
+  database.

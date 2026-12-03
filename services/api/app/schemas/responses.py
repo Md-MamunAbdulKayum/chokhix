@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class ErrorDetail(BaseModel):
@@ -51,6 +51,8 @@ class HealthResponse(BaseModel):
 
 class RequestEvent(BaseModel):
     """A single recorded request (redacted), surfaced via the admin API."""
+
+    model_config = ConfigDict(from_attributes=True)
 
     request_id: str
     created_at: datetime

@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Optional persistent storage for request history: SQLite by default (embedded)
+  and PostgreSQL via the `postgres` extra, selected with `CHOKHIX_DATABASE_URL`.
+  In-memory remains the zero-config default.
+- SQLAlchemy 2.0 ORM model (`request_events`) and Alembic migrations, applied
+  automatically on startup when a database is configured.
+- `RequestStore` interface with in-memory and SQL implementations.
+- Request history filtering, sorting, and pagination on
+  `GET /admin/api/v1/requests` (method, path, status, auth type, auth result,
+  time range).
+- `GET /admin/api/v1/settings` returning non-secret runtime settings.
+- Test suite now includes a SQLite-backed path that runs real migrations.
+
+### Added (foundation)
+
 - Monorepo scaffolding: `apps/`, `services/`,
   `packages/`, `deploy/`, `docs/`, `scripts/`, `.github/`.
 - FastAPI backend (`services/api`) with:

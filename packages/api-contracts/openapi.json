@@ -57,7 +57,7 @@
         ],
         "summary": "Public",
         "description": "Always succeeds; useful to confirm connectivity without credentials.",
-        "operationId": "public_api_v1_public_get",
+        "operationId": "public_api_v1_public_post",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -77,7 +77,7 @@
         ],
         "summary": "Public",
         "description": "Always succeeds; useful to confirm connectivity without credentials.",
-        "operationId": "public_api_v1_public_get",
+        "operationId": "public_api_v1_public_post",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -98,7 +98,7 @@
           "auth-test"
         ],
         "summary": "Basic",
-        "operationId": "basic_api_v1_auth_basic_get",
+        "operationId": "basic_api_v1_auth_basic_post",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -117,7 +117,7 @@
           "auth-test"
         ],
         "summary": "Basic",
-        "operationId": "basic_api_v1_auth_basic_get",
+        "operationId": "basic_api_v1_auth_basic_post",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -138,7 +138,7 @@
           "auth-test"
         ],
         "summary": "Bearer",
-        "operationId": "bearer_api_v1_auth_bearer_get",
+        "operationId": "bearer_api_v1_auth_bearer_post",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -157,7 +157,7 @@
           "auth-test"
         ],
         "summary": "Bearer",
-        "operationId": "bearer_api_v1_auth_bearer_get",
+        "operationId": "bearer_api_v1_auth_bearer_post",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -178,7 +178,7 @@
           "auth-test"
         ],
         "summary": "Apikey",
-        "operationId": "apikey_api_v1_auth_apikey_get",
+        "operationId": "apikey_api_v1_auth_apikey_post",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -197,7 +197,7 @@
           "auth-test"
         ],
         "summary": "Apikey",
-        "operationId": "apikey_api_v1_auth_apikey_get",
+        "operationId": "apikey_api_v1_auth_apikey_post",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -218,7 +218,7 @@
           "auth-test"
         ],
         "summary": "Custom Header",
-        "operationId": "custom_header_api_v1_auth_custom_header_get",
+        "operationId": "custom_header_api_v1_auth_custom_header_post",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -237,7 +237,7 @@
           "auth-test"
         ],
         "summary": "Custom Header",
-        "operationId": "custom_header_api_v1_auth_custom_header_get",
+        "operationId": "custom_header_api_v1_auth_custom_header_post",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -259,7 +259,7 @@
         ],
         "summary": "Inspect",
         "description": "Return redacted metadata describing the incoming request.",
-        "operationId": "inspect_api_v1_inspect_get",
+        "operationId": "inspect_api_v1_inspect_delete",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -277,7 +277,7 @@
         ],
         "summary": "Inspect",
         "description": "Return redacted metadata describing the incoming request.",
-        "operationId": "inspect_api_v1_inspect_get",
+        "operationId": "inspect_api_v1_inspect_delete",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -295,7 +295,7 @@
         ],
         "summary": "Inspect",
         "description": "Return redacted metadata describing the incoming request.",
-        "operationId": "inspect_api_v1_inspect_get",
+        "operationId": "inspect_api_v1_inspect_delete",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -313,7 +313,7 @@
         ],
         "summary": "Inspect",
         "description": "Return redacted metadata describing the incoming request.",
-        "operationId": "inspect_api_v1_inspect_get",
+        "operationId": "inspect_api_v1_inspect_delete",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -331,7 +331,7 @@
         ],
         "summary": "Inspect",
         "description": "Return redacted metadata describing the incoming request.",
-        "operationId": "inspect_api_v1_inspect_get",
+        "operationId": "inspect_api_v1_inspect_delete",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -349,7 +349,7 @@
         ],
         "summary": "Inspect",
         "description": "Return redacted metadata describing the incoming request.",
-        "operationId": "inspect_api_v1_inspect_get",
+        "operationId": "inspect_api_v1_inspect_delete",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -367,7 +367,7 @@
         ],
         "summary": "Inspect",
         "description": "Return redacted metadata describing the incoming request.",
-        "operationId": "inspect_api_v1_inspect_get",
+        "operationId": "inspect_api_v1_inspect_delete",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -386,9 +386,158 @@
           "admin"
         ],
         "summary": "List Requests",
-        "description": "List recorded request events, newest first.",
+        "description": "List recorded request events with filters, sorting, and pagination.",
         "operationId": "list_requests_admin_api_v1_requests_get",
         "parameters": [
+          {
+            "name": "method",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Exact HTTP method, e.g. GET",
+              "title": "Method"
+            },
+            "description": "Exact HTTP method, e.g. GET"
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Case-insensitive path substring",
+              "title": "Path"
+            },
+            "description": "Case-insensitive path substring"
+          },
+          {
+            "name": "response_status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Exact HTTP status code",
+              "title": "Response Status"
+            },
+            "description": "Exact HTTP status code"
+          },
+          {
+            "name": "auth_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "e.g. basic, bearer, apikey",
+              "title": "Auth Type"
+            },
+            "description": "e.g. basic, bearer, apikey"
+          },
+          {
+            "name": "auth_valid",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by auth result",
+              "title": "Auth Valid"
+            },
+            "description": "Filter by auth result"
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "created_at >= since (ISO 8601)",
+              "title": "Since"
+            },
+            "description": "created_at >= since (ISO 8601)"
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "created_at < until (ISO 8601)",
+              "title": "Until"
+            },
+            "description": "created_at < until (ISO 8601)"
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "created_at",
+              "title": "Sort"
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(asc|desc)$",
+              "default": "desc",
+              "title": "Order"
+            }
+          },
           {
             "name": "limit",
             "in": "query",
@@ -519,6 +668,30 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/StatsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/api/v1/settings": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Read Settings",
+        "description": "Return non-secret settings safe to display in the dashboard.",
+        "operationId": "read_settings_admin_api_v1_settings_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Read Settings Admin Api V1 Settings Get"
                 }
               }
             }

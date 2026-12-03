@@ -1,12 +1,13 @@
 # Data model
 
-What Chokhix records for each request today, and where persistence is going.
+What Chokhix records for each request, and how it is stored.
 
-## Recorded today (in memory)
+## Recorded for each request
 
-Each handled request becomes one `RequestEvent` in the bounded
-`InMemoryRequestStore`. Only redacted data is stored; raw credential values
-never reach it.
+Each handled request becomes one `RequestEvent`. Only redacted data is stored;
+raw credential values never reach the store. The same shape is used by both
+backends: the in-memory ring buffer (default) and the SQL `request_events`
+table (when `CHOKHIX_DATABASE_URL` is set).
 
 ```mermaid
 classDiagram
@@ -35,12 +36,13 @@ The admin API returns these wrapped in a `RequestEventPage`
 `StatsResponse` (`total_requests`, `successful_auth`, `failed_auth`,
 `auth_success_rate`).
 
-## Planned persistence (next milestone)
+## Persistence
 
-The store interface (`add` / `list` / `get` / `clear` / `stats`) is designed to
-be backed by SQLite (default) or PostgreSQL via SQLAlchemy, with Alembic
-migrations. The first table mirrors `RequestEvent`, with related configuration
-tables added as the configuration and scenarios features land.
+The store interface (`add` / `list` / `get` / `clear` / `stats`) is backed by
+SQLite (default when a URL is set) or PostgreSQL via SQLAlchemy, with Alembic
+migrations. The `request_events` table (below) is implemented today and mirrors
+`RequestEvent`. The `auth_configs` / `endpoint_configs` tables are a target for
+the configuration and scenarios features and are not implemented yet.
 
 ```mermaid
 erDiagram
@@ -77,6 +79,6 @@ erDiagram
     AUTH_CONFIGS ||--o{ ENDPOINT_CONFIGS : "applies to"
 ```
 
-> The ER diagram is a target for the persistence milestone, not the current
-> in-memory implementation. When the SQL backend lands, update this file and
-> `ADR-004` together.
+> `request_events` is implemented (see `app/database/models.py` and
+> `migrations/versions/0001_init.py`). `auth_configs` and `endpoint_configs`
+> are a target for a later feature. See `ADR-005` for the storage decision.

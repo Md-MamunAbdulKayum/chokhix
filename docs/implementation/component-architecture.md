@@ -27,7 +27,7 @@ flowchart TD
         providers["Providers<br/>Basic · Bearer · ApiKey · CustomHeader"]
         security["core.security<br/>constant_time_equals, new_request_id"]
         redaction["core.redaction<br/>redact_mapping"]
-        store[("InMemoryRequestStore<br/>bounded ring buffer")]
+        store[("RequestStore<br/>in-memory ring buffer<br/>or SQL (SQLite/PostgreSQL)")]
         settings["core.config.Settings"]
     end
 
@@ -53,5 +53,6 @@ flowchart TD
   registry; adding a scheme does not touch the recorder or the store.
 - **Redaction happens before any write.** The store only ever receives redacted
   data.
-- **Storage is swappable.** The store is a ring buffer today; the admin routes
-  depend on its interface, not on a database.
+- **Storage is swappable.** The admin routes depend on the `RequestStore`
+  interface, not a concrete backend. It is an in-memory ring buffer by default,
+  or SQLite/PostgreSQL when `CHOKHIX_DATABASE_URL` is set.
