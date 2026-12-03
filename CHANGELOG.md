@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Web dashboard (`apps/web`): React + TypeScript + Vite single-page app with
+  four views built on the admin API: Overview (metrics and a status-code
+  chart), Requests (filter, sort, paginate, and inspect a single event),
+  Playground (fire a request at any auth endpoint and read the response), and
+  Settings (read-only runtime configuration).
+- Dev server proxy for `/api`, `/admin`, and `/health` so the dashboard shares
+  one origin with the API, plus a production `Dockerfile` (nginx) and a `web`
+  service wired into `docker-compose.yml`.
+
 - Optional persistent storage for request history: SQLite by default (embedded)
   and PostgreSQL via the `postgres` extra, selected with `CHOKHIX_DATABASE_URL`.
   In-memory remains the zero-config default.

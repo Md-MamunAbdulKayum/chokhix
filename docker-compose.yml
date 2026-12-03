@@ -1,12 +1,12 @@
 # Chokhix local development stack.
 #
-# The API runs with an in-memory request store in this milestone, so no database
-# is required to try it. PostgreSQL is provided behind a profile for when
-# persistence lands, and the web app is stubbed until it is scaffolded.
+# By default the API uses the bundled SQLite database file (persisted in a
+# named volume) and serves the dashboard alongside it. PostgreSQL is available
+# behind the "db" profile if you prefer it.
 #
-#     docker compose up -d --build api
-#     # with PostgreSQL (later milestones):
-#     docker compose --profile db up -d
+#     docker compose up -d --build        # api + web dashboard
+#     # with PostgreSQL instead of SQLite:
+#     docker compose --profile db up -d --build
 #
 # Configuration comes from a local .env file (copy from .env.example).
 # Never commit real secrets.
@@ -19,9 +19,13 @@ services:
     environment:
       CHOKHIX_HOST: "0.0.0.0"
       CHOKHIX_PORT: "8080"
-      # CHOKHIX_DATABASE_URL: postgresql+psycopg://chokhix:chokhix@postgres:5432/chokhix
+      # Default: SQLite file persisted in the api-data volume below.
+      # Switch to PostgreSQL by enabling the "db" profile and this URL:
+      CHOKHIX_DATABASE_URL: "${CHOKHIX_DATABASE_URL:-sqlite:////data/chokhix.db}"
     ports:
       - "${CHOKHIX_PORT:-8080}:8080"
+    volumes:
+      - api-data:/data
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8080/health/ready').status==200 else 1)"]
       interval: 15s
@@ -29,7 +33,15 @@ services:
       retries: 5
       start_period: 10s
 
-  # ---- PostgreSQL (enabled in a later persistence milestone) ----
+  # ---- Web dashboard (static SPA served by nginx, proxies to api) ----
+  web:
+    build: ./apps/web
+    depends_on:
+      - api
+    ports:
+      - "${CHOKHIX_WEB_PORT:-8081}:80"
+
+  # ---- PostgreSQL (optional; enable with: --profile db) ----
   postgres:
     image: postgres:16-alpine
     profiles: ["db"]
@@ -47,12 +59,6 @@ services:
       timeout: 5s
       retries: 5
 
-  # ---- Web dashboard (added when apps/web is scaffolded) ----
-  #
-  # web:
-  #   build: ./apps/web
-  #   depends_on: [api]
-  #   ports: ["5173:5173"]
-
 volumes:
   postgres-data:
+  api-data:

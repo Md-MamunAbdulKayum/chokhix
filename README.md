@@ -28,14 +28,14 @@ failure responses, all without building a backend.
 | Component | Technology | Responsibility |
 | --------- | ---------- | -------------- |
 | API (`services/api`) | Python, FastAPI | Auth-test endpoints, request inspection, redaction, admin history API |
-| Web (`apps/web`) | React + TypeScript | Dashboard: overview, request explorer, auth config (added over the roadmap) |
+| Web (`apps/web`) | React + TypeScript | Dashboard: overview, request explorer/inspector, playground, settings |
 | Contracts (`packages/`) | OpenAPI | Shared, language-neutral API contract and example clients |
 
 ## Repository layout
 
 ```text
 chokhix/
-├── apps/web/                   # React + TypeScript dashboard (scaffolded later)
+├── apps/web/                   # React + TypeScript dashboard (Vite)
 ├── services/api/               # FastAPI backend (auth endpoints, inspection, history)
 ├── packages/
 │   ├── api-contracts/          # OpenAPI spec
@@ -82,6 +82,20 @@ curl http://127.0.0.1:8080/admin/api/v1/requests
 ```
 
 Interactive API docs: <http://127.0.0.1:8080/docs>.
+
+### Dashboard
+
+With the API running, start the web dashboard in a second terminal:
+
+```bash
+cd apps/web
+npm install
+npm run dev     # http://localhost:5173
+```
+
+It proxies API calls to the backend, so overview metrics, the request explorer,
+the playground, and settings all work against your local server. See
+[`apps/web/README.md`](apps/web/README.md) for details.
 
 Example client snippets (Python, Node, cURL) are in
 [`packages/clients/`](packages/clients/).
