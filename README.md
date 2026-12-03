@@ -99,12 +99,15 @@ migration commands.
 
 ## Deploying beyond local
 
-Local development is the first supported target. Container, Kubernetes, and AWS
-targets are staged under [`deploy/`](deploy/) and filled in over the roadmap:
+See the [deployment and testing guide](docs/deployment/README.md) for running
+Chokhix on your local machine, a server/VM, Docker, Kubernetes, or a cloud
+container service, plus how to verify each deployment.
+
+Deployment configs are staged under [`deploy/`](deploy/):
 
 - `deploy/compose/`: Docker Compose (see the root `docker-compose.yml`).
-- `deploy/helm/`: Kubernetes Helm chart.
-- `deploy/terraform/aws/`: AWS infrastructure.
+- `deploy/helm/`: Kubernetes Helm chart (planned; plain manifests work today).
+- `deploy/terraform/aws/`: AWS infrastructure (planned).
 
 ## Contributing
 

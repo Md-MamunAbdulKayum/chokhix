@@ -20,6 +20,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   time range).
 - `GET /admin/api/v1/settings` returning non-secret runtime settings.
 - Test suite now includes a SQLite-backed path that runs real migrations.
+- Deployment and testing guide (`docs/deployment/`) covering local, Docker,
+  Docker Compose, server/VM, Kubernetes, and cloud, with verification steps.
+
+### Fixed
+
+- API `Dockerfile`: copy the package before installing and include the Alembic
+  migrations and `alembic.ini`, so the image builds and persistence works in
+  containers.
 
 ### Added (foundation)
 

@@ -63,6 +63,7 @@ curl -H "Authorization: Bearer demo-bearer-token" http://127.0.0.1:8080/api/v1/a
 
 - Architecture overview: [`docs/architecture/`](../architecture/)
 - Implementation diagrams: [`docs/implementation/`](../implementation/)
+- Deployment and testing guide: [`docs/deployment/`](../deployment/)
 - Architecture decisions: [`docs/decisions/`](../decisions/)
 - Backend details: [`services/api/README.md`](../../services/api/README.md)
 - Notable changes: [`CHANGELOG.md`](../../CHANGELOG.md)
