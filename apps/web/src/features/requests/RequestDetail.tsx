@@ -40,7 +40,7 @@ function Field({ label, value }: { label: string; value: string }) {
       <div className="text-xs uppercase tracking-wide text-slate-400">
         {label}
       </div>
-      <div className="mt-0.5 text-sm text-slate-800">{value}</div>
+      <div className="mt-0.5 break-all text-sm text-slate-800">{value}</div>
     </div>
   );
 }
@@ -59,15 +59,15 @@ export default function RequestDetail({
         onClick={onClose}
         aria-hidden
       />
-      <div className="scroll-thin relative h-full w-full max-w-lg overflow-y-auto bg-white shadow-xl">
-        <div className="sticky top-0 flex items-center justify-between border-b border-slate-200 bg-white px-5 py-4">
-          <div className="flex items-center gap-2">
+      <div className="scroll-thin relative h-full w-full max-w-lg overflow-y-auto bg-white shadow-2xl">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 bg-ink px-5 py-4 text-white">
+          <div className="flex min-w-0 items-center gap-2">
             <Badge className={methodColor(event.method)}>{event.method}</Badge>
-            <span className="font-mono text-sm">{event.path}</span>
+            <span className="truncate font-mono text-sm">{event.path}</span>
           </div>
           <button
             onClick={onClose}
-            className="rounded-md px-2 py-1 text-sm text-slate-500 hover:bg-slate-100"
+            className="shrink-0 rounded-md px-2 py-1 text-sm text-slate-300 hover:bg-white/10 hover:text-white"
           >
             Close
           </button>
@@ -75,7 +75,9 @@ export default function RequestDetail({
 
         <div className="space-y-6 p-5">
           <div className="grid grid-cols-2 gap-4">
-            <Field label="Request ID" value={event.request_id} />
+            <div className="col-span-2">
+              <Field label="Request ID" value={event.request_id} />
+            </div>
             <Field label="Time" value={formatTimestamp(event.created_at)} />
             <div>
               <div className="text-xs uppercase tracking-wide text-slate-400">

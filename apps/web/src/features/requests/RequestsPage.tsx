@@ -5,7 +5,16 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { api } from "../../lib/api";
 import { formatDuration, formatTimestamp, methodColor, statusColor } from "../../lib/format";
-import { Badge, Card, EmptyState, ErrorState, Spinner } from "../../components/ui";
+import {
+  Badge,
+  Card,
+  EmptyState,
+  ErrorState,
+  PageHeader,
+  Spinner,
+  buttonSecondary,
+  fieldClass,
+} from "../../components/ui";
 import type { RequestEvent, RequestFilters } from "../../lib/types";
 import RequestDetail from "./RequestDetail";
 
@@ -45,6 +54,7 @@ export default function RequestsPage() {
     mutationFn: api.clearRequests,
     onSuccess: () => {
       setOffset(0);
+      setSelected(null);
       queryClient.invalidateQueries({ queryKey: ["requests"] });
       queryClient.invalidateQueries({ queryKey: ["stats"] });
     },
@@ -52,7 +62,7 @@ export default function RequestsPage() {
 
   function resetAndSet(patch: Partial<RequestFilters>) {
     setOffset(0);
-    setFilters((f) => ({ ...f, ...patch }));
+    setFilters((current) => ({ ...current, ...patch }));
   }
 
   const page = requests.data;
@@ -61,32 +71,29 @@ export default function RequestsPage() {
 
   return (
     <div className="space-y-6">
-      <header className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold">Requests</h1>
-          <p className="text-sm text-slate-500">
-            Every request recorded by the server (values redacted).
-          </p>
-        </div>
+      <PageHeader
+        title="Requests"
+        description="Every request the server recorded, with secret values redacted."
+      >
         <button
           onClick={() => {
             if (confirm("Clear all recorded request history?")) clear.mutate();
           }}
           disabled={clear.isPending}
-          className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-50"
+          className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700 disabled:opacity-50"
         >
           {clear.isPending ? "Clearing…" : "Clear history"}
         </button>
-      </header>
+      </PageHeader>
 
       <Card className="p-4">
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          <div>
-            <label className="text-xs font-medium text-slate-500">Method</label>
+          <label className="block">
+            <span className="text-xs font-medium text-slate-500">Method</span>
             <select
               value={filters.method}
               onChange={(e) => resetAndSet({ method: e.target.value })}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm"
+              className={fieldClass}
             >
               <option value="">Any</option>
               <option>GET</option>
@@ -95,22 +102,22 @@ export default function RequestsPage() {
               <option>PATCH</option>
               <option>DELETE</option>
             </select>
-          </div>
-          <div>
-            <label className="text-xs font-medium text-slate-500">Path contains</label>
+          </label>
+          <label className="block">
+            <span className="text-xs font-medium text-slate-500">Path contains</span>
             <input
               value={filters.path}
               onChange={(e) => resetAndSet({ path: e.target.value })}
               placeholder="/api/v1/auth"
-              className="mt-1 w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm"
+              className={fieldClass}
             />
-          </div>
-          <div>
-            <label className="text-xs font-medium text-slate-500">Auth type</label>
+          </label>
+          <label className="block">
+            <span className="text-xs font-medium text-slate-500">Auth type</span>
             <select
               value={filters.auth_type}
               onChange={(e) => resetAndSet({ auth_type: e.target.value })}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm"
+              className={fieldClass}
             >
               <option value="">Any</option>
               <option value="basic">basic</option>
@@ -118,22 +125,22 @@ export default function RequestsPage() {
               <option value="apikey">apikey</option>
               <option value="custom-header">custom-header</option>
             </select>
-          </div>
-          <div>
-            <label className="text-xs font-medium text-slate-500">Auth result</label>
+          </label>
+          <label className="block">
+            <span className="text-xs font-medium text-slate-500">Auth result</span>
             <select
               value={authValid}
               onChange={(e) => {
                 setOffset(0);
                 setAuthValid(e.target.value as "" | "true" | "false");
               }}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm"
+              className={fieldClass}
             >
               <option value="">Any</option>
               <option value="true">Valid</option>
               <option value="false">Invalid</option>
             </select>
-          </div>
+          </label>
         </div>
       </Card>
 
@@ -146,48 +153,58 @@ export default function RequestsPage() {
       ) : (
         <Card>
           <table className="w-full text-left text-sm">
-            <thead className="text-xs uppercase tracking-wide text-slate-400">
+            <thead className="bg-slate-50/80 text-[11px] uppercase tracking-wide text-slate-400">
               <tr>
-                <th className="px-5 py-2 font-medium">Time</th>
-                <th className="px-5 py-2 font-medium">Method</th>
-                <th className="px-5 py-2 font-medium">Path</th>
-                <th className="px-5 py-2 font-medium">Status</th>
-                <th className="px-5 py-2 font-medium">Auth</th>
-                <th className="px-5 py-2 font-medium">Duration</th>
+                <th className="px-5 py-2.5 font-medium">Time</th>
+                <th className="px-5 py-2.5 font-medium">Method</th>
+                <th className="px-5 py-2.5 font-medium">Path</th>
+                <th className="px-5 py-2.5 font-medium">Status</th>
+                <th className="px-5 py-2.5 font-medium">Auth</th>
+                <th className="px-5 py-2.5 font-medium">Result</th>
+                <th className="px-5 py-2.5 font-medium">Duration</th>
               </tr>
             </thead>
             <tbody>
-              {items.map((e) => (
-                <tr
-                  key={e.request_id}
-                  onClick={() => setSelected(e)}
-                  className="cursor-pointer border-t border-slate-100 hover:bg-slate-50"
-                >
-                  <td className="px-5 py-2 whitespace-nowrap text-slate-500">
-                    {formatTimestamp(e.created_at)}
-                  </td>
-                  <td className="px-5 py-2">
-                    <Badge className={methodColor(e.method)}>{e.method}</Badge>
-                  </td>
-                  <td className="px-5 py-2 font-mono text-xs">{e.path}</td>
-                  <td className="px-5 py-2">
-                    <Badge className={statusColor(e.response_status)}>
-                      {e.response_status}
-                    </Badge>
-                  </td>
-                  <td className="px-5 py-2 text-slate-600">
-                    {e.auth_type ?? "-"}
-                    {e.auth_valid === false ? (
-                      <span className="ml-1 text-red-500">✕</span>
-                    ) : e.auth_valid === true ? (
-                      <span className="ml-1 text-emerald-500">✓</span>
-                    ) : null}
-                  </td>
-                  <td className="px-5 py-2 tabular-nums text-slate-600">
-                    {formatDuration(e.duration_ms)}
-                  </td>
-                </tr>
-              ))}
+              {items.map((event) => {
+                const active = selected?.request_id === event.request_id;
+                return (
+                  <tr
+                    key={event.request_id}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setSelected(event)}
+                    onKeyDown={(keyEvent) => {
+                      if (keyEvent.key === "Enter" || keyEvent.key === " ") {
+                        keyEvent.preventDefault();
+                        setSelected(event);
+                      }
+                    }}
+                    className={`cursor-pointer border-t border-slate-100 transition-colors ${
+                      active ? "bg-blue-50/70" : "hover:bg-slate-50"
+                    }`}
+                  >
+                    <td className="px-5 py-2.5 whitespace-nowrap text-slate-500">
+                      {formatTimestamp(event.created_at)}
+                    </td>
+                    <td className="px-5 py-2.5">
+                      <Badge className={methodColor(event.method)}>{event.method}</Badge>
+                    </td>
+                    <td className="px-5 py-2.5 font-mono text-xs text-slate-700">{event.path}</td>
+                    <td className="px-5 py-2.5">
+                      <Badge className={statusColor(event.response_status)}>
+                        {event.response_status}
+                      </Badge>
+                    </td>
+                    <td className="px-5 py-2.5 text-slate-600">{event.auth_type ?? "none"}</td>
+                    <td className="px-5 py-2.5">
+                      <AuthResultBadge valid={event.auth_valid} />
+                    </td>
+                    <td className="px-5 py-2.5 tabular-nums text-slate-600">
+                      {formatDuration(event.duration_ms)}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
 
@@ -199,14 +216,14 @@ export default function RequestsPage() {
               <button
                 onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))}
                 disabled={offset === 0}
-                className="rounded-lg border border-slate-300 px-3 py-1 disabled:opacity-40"
+                className={buttonSecondary}
               >
                 Previous
               </button>
               <button
                 onClick={() => setOffset(offset + PAGE_SIZE)}
                 disabled={offset + PAGE_SIZE >= total}
-                className="rounded-lg border border-slate-300 px-3 py-1 disabled:opacity-40"
+                className={buttonSecondary}
               >
                 Next
               </button>
@@ -220,4 +237,10 @@ export default function RequestsPage() {
       ) : null}
     </div>
   );
+}
+
+function AuthResultBadge({ valid }: { valid: boolean | null }) {
+  if (valid === true) return <Badge className="bg-emerald-100 text-emerald-700">valid</Badge>;
+  if (valid === false) return <Badge className="bg-red-100 text-red-700">invalid</Badge>;
+  return <span className="text-slate-400">n/a</span>;
 }

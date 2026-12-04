@@ -10,6 +10,24 @@ failure responses, all without building a backend.
 > Status: **early development.** See [`CHANGELOG.md`](CHANGELOG.md) for notable
 > changes and [`docs/`](docs/) for architecture and development guides.
 
+## Screenshots
+
+### Overview
+
+![Overview showing auth metrics and client requests by scheme](docs/images/overview.png)
+
+### Requests
+
+![Request history with an invalid bearer call open and the authorization header redacted](docs/images/requests.png)
+
+### Playground
+
+![Playground after sending a valid bearer token](docs/images/playground.png)
+
+### Settings
+
+![Server settings, including the in-memory storage notice](docs/images/settings.png)
+
 ---
 
 ## What it does
