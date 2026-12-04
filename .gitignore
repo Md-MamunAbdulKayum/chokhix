@@ -5,6 +5,7 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/extensions.json
+.cursor/
 
 # ---- Internal notes (not part of the published repo) ----
 internal/
